@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarHeart, Clock3, MapPin, Check, X } from "lucide-react";
+import { CalendarHeart, Clock3, MapPin } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
 /*  CONFIG — replace with your own Google Apps Script Web App URL             */
@@ -12,7 +12,7 @@ const GOOGLE_SHEET_ENDPOINT =
   process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL || "";
 
 const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Waters+Edge+Battaramulla";
+  "https://www.google.com/maps/search/?api=1&query=The+Grand+Walawwa+Kegalle";
 
 /* -------------------------------------------------------------------------- */
 /*  Watercolour-inspired lily spray, placed along the invitation margins.     */
@@ -201,22 +201,20 @@ function RsvpSection() {
   }
 
   return (
-    <div className="border border-sage/50 bg-canvas p-5">
-      <p className="text-center font-serif text-xl font-medium text-sage-dark">
-        RSVP by 18th April
+    <div className="rsvp-panel border border-sage/50 bg-canvas p-5">
+      <p className="text-center font-serif text-2xl font-semibold tracking-[0.12em] text-sage-dark sm:text-3xl">
+        RSVP
       </p>
-      <div className="section-rule my-3" />
-
-      <p className="text-center font-body text-sm text-ink/80">
-        Akalanka&nbsp;·&nbsp;
-        <a href="tel:0716753534" className="underline decoration-line underline-offset-2">
-          0716 753 534
+      <p className="mt-3 text-center font-serif text-lg text-ink/80">
+        Chalitha&nbsp;·&nbsp;
+        <a href="tel:0768756971" className="rsvp-phone">
+          076 8756971
         </a>
       </p>
-      <p className="text-center font-body text-sm text-ink/80">
-        Shani&nbsp;·&nbsp;
-        <a href="tel:0762431721" className="underline decoration-line underline-offset-2">
-          0762 431 721
+      <p className="text-center font-serif text-lg text-ink/80">
+        Navindi&nbsp;·&nbsp;
+        <a href="tel:0714663464" className="rsvp-phone">
+          071 4663464
         </a>
       </p>
 
@@ -239,11 +237,11 @@ function RsvpSection() {
               setName(e.target.value);
               if (status === "error") setStatus("idle");
             }}
-            placeholder="Your full name"
-            className="w-full border border-sage/50 bg-white px-4 py-2.5 text-center font-body text-ink placeholder:text-ink/40 focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage"
+            placeholder="Name"
+            className="w-full rounded-md border border-sage/50 bg-white px-4 py-2.5 text-center font-serif text-ink placeholder:text-ink/40 focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage"
           />
           {status === "error" && !name.trim() && (
-            <p className="text-center font-body text-xs text-red-800/70">
+            <p className="text-center font-serif text-sm text-red-800/70">
               Please enter your name to respond.
             </p>
           )}
@@ -252,17 +250,15 @@ function RsvpSection() {
             <button
               onClick={() => submitRsvp("accepted")}
               disabled={status === "sending"}
-              className="flex flex-1 items-center justify-center gap-1.5 bg-sage-dark px-4 py-2.5 font-body text-sm font-medium tracking-wide text-white disabled:opacity-60"
+              className="flex flex-1 items-center justify-center rounded-md border border-sage-dark bg-sage-dark px-4 py-3 font-serif text-base font-medium text-white transition-colors hover:bg-sage disabled:opacity-60"
             >
-              <Check size={16} />
               {status === "sending" && choice === "accepted" ? "Sending…" : "Accept"}
             </button>
             <button
               onClick={() => submitRsvp("declined")}
               disabled={status === "sending"}
-              className="flex flex-1 items-center justify-center gap-1.5 border border-sage px-4 py-2.5 font-body text-sm font-medium tracking-wide text-sage-dark disabled:opacity-60"
+              className="flex flex-1 items-center justify-center rounded-md border border-line bg-white px-4 py-3 font-serif text-base font-medium text-sage-dark transition-colors hover:bg-sage-soft/40 disabled:opacity-60"
             >
-              <X size={16} />
               {status === "sending" && choice === "declined" ? "Sending…" : "Decline"}
             </button>
           </div>
@@ -333,22 +329,28 @@ function InvitationCard() {
         backgroundSize: "100% 100%",
       }}
     >
-      <div className="relative space-y-6 border border-white/80 bg-white/95 px-7 py-12 sm:px-10 sm:py-14">
+      <div className="relative space-y-6 border border-line/80 bg-transparent px-7 py-12 sm:px-10 sm:py-14">
         {/* Heading */}
-        <div className="text-center">
-          <p className="font-body text-[11px] uppercase tracking-[0.4em] text-sage-dark/80">
-            Save the Date
-          </p>
-          <h1 className="mt-2 font-serif text-2xl font-medium tracking-wide text-ink sm:text-3xl">
+        <div className="relative z-10 text-center">
+          <h1 className="font-serif text-3xl font-medium tracking-wide text-ink sm:text-4xl">
             Wedding Invitation
           </h1>
         </div>
 
         <Divider />
 
+        {/* Families */}
+        <div className="text-center font-serif text-[15px] leading-loose text-ink/90">
+          <p>Mr &amp; Mrs Gunatunge</p>
+          <p className="font-serif text-base italic text-sage-dark/80">
+            together with
+          </p>
+          <p>Mr &amp; Mrs Meemeduma</p>
+        </div>
+
         <p className="text-center font-serif text-[15px] leading-relaxed text-ink/90 sm:text-base">
-          Together with their families, request the pleasure of your presence
-          to celebrate the marriage of their beloved children
+          Request the pleasure of your presence to celebrate the marriage of
+          their beloved children
         </p>
 
         {/* Couple names */}
@@ -366,30 +368,16 @@ function InvitationCard() {
 
         {/* Details */}
         <div className="space-y-3">
-          <DetailRow icon={<CalendarHeart size={17} />} label="Date" value="18th May 2026" />
-          <DetailRow icon={<Clock3 size={17} />} label="Time" value="From 10:00 AM onwards" />
+          <DetailRow icon={<CalendarHeart size={17} />} label="Date" value="Friday, 6th November 2026" />
+          <DetailRow icon={<Clock3 size={17} />} label="Time" value="9.00 AM to 3.30 PM" />
           <DetailRow
             icon={<MapPin size={17} />}
             label="Venue"
-            value="Waters Edge, Battaramulla"
+            value="Glasshall, The Grand Walawwa, Kegalle"
             href={MAPS_URL}
           />
+          <DetailRow icon={<CalendarHeart size={17} />} label="Poruwa ceremony" value="At 9.10 AM" />
         </div>
-
-        <Divider />
-
-        {/* Parents */}
-        <div className="text-center font-serif text-[15px] leading-loose text-ink/90">
-          <p>Mr &amp; Mrs Ekanayake</p>
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-sage-dark/70">
-            together with
-          </p>
-          <p>Mr &amp; Mrs Silva</p>
-        </div>
-
-        <Divider />
-
-        <PhotoCollage />
 
         <Divider />
 
@@ -401,7 +389,7 @@ function InvitationCard() {
           <p className="font-body text-[11px] uppercase tracking-[0.35em] text-sage-dark/70">
             Save the Date
           </p>
-          <p className="mt-1 font-serif text-lg text-ink">18th May 2026</p>
+          <p className="mt-1 font-serif text-lg text-ink">6th November 2026</p>
         </div>
 
         <p className="pt-2 text-center font-script text-2xl text-sage-dark/90">
