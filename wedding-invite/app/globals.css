@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #fffdf9;
+  --ink: #334036;
+  --sage: #788979;
+  --sage-soft: #dce3d8;
+  --gold-line: #b59a63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clean white stationery canvas with a restrained gold edge. */
+.invitation-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fffefa;
+}
+
+.invitation-frame::before,
+.invitation-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 11rem;
+  height: 11rem;
+  opacity: 0.7;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 22% 52%, transparent 0 34%, rgba(181,154,99,.72) 34.5% 35%, transparent 35.5%),
+    radial-gradient(ellipse at 55% 31%, transparent 0 42%, rgba(181,154,99,.55) 42.5% 43%, transparent 43.5%);
+}
+
+.invitation-frame::before { left: -4rem; top: -4rem; transform: rotate(-22deg); }
+.invitation-frame::after { right: -4rem; bottom: -4rem; transform: rotate(158deg); }
+
+.floral-border { position: absolute; inset: 1rem; pointer-events: none; border: 1px solid rgba(181,154,99,.72); }
+.section-rule { height: 1px; width: 5rem; margin: 0 auto; background: var(--gold-line); opacity: .72; }
+
+::selection {
+  background: var(--sage-soft);
+  color: var(--ink);
+}
