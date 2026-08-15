@@ -341,9 +341,9 @@ function InvitationCard() {
 
         {/* Families */}
         <div className="text-center font-serif text-[15px] leading-loose text-ink/90">
-          <p>Mr &amp; Mrs Gunatunge</p>
+          <p>Mr &amp; Mrs Gunathunga</p>
           <p className="font-serif text-base italic text-sage-dark/80">
-            together with
+            Together with
           </p>
           <p>Mr &amp; Mrs Meemeduma</p>
         </div>
@@ -373,7 +373,7 @@ function InvitationCard() {
           <DetailRow
             icon={<MapPin size={17} />}
             label="Venue"
-            value="Glasshall, The Grand Walawwa, Kegalle"
+            value="The Grand Walawwa Kegalle - Glass Hall"
             href={MAPS_URL}
           />
           <DetailRow icon={<CalendarHeart size={17} />} label="Poruwa ceremony" value="At 9.10 AM" />
